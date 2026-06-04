@@ -4,3 +4,8 @@ node_modules/
 _*/
 *.log
 .env
+
+# Playwright
+/test-results/
+/playwright-report/
+
