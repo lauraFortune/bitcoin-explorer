@@ -1,12 +1,11 @@
 
 import { test, expect } from '@playwright/test';
+import { ExplorerPage } from './pages/ExplorerPage';
 
-test('home page loads and shows the disconnected state', async ({ page }) => {
-  await page.goto('/');
-  // status label should start as 'Disconnected'
-  await expect(page.locator('#status-label')).toHaveText('Disconnected');
-  // Block counter starts at zero
-  await expect(page.locator('#blockCounter')).toHaveText('0');
+test('home page loads in disconnected state', async ({ page }) => {
+  const explorer = new ExplorerPage(page)
+  await explorer.goto();
+  await explorer.expectDisconnectedState();
 });
 
 test('core connection controls render', async ({ page }) => {
